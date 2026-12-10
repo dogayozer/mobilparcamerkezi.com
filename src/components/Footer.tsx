@@ -118,6 +118,7 @@ export default function Footer({ settings }: { settings?: any }) {
               Müşteri Hizmetleri
             </h4>
             <ul className="space-y-2.5 text-xs">
+              <li><Link href="/bilgi-bankasi" className="hover:text-white transition">Bilgi Bankası</Link></li>
               <li><Link href="/kargo-takibi" className="hover:text-white transition">Kargo Takip</Link></li>
               <li><Link href="/hesabim" className="hover:text-white transition">Hesabım & Siparişlerim</Link></li>
               <li><Link href="/iade-ve-garanti" className="hover:text-white transition">İade ve Garanti Şartları</Link></li>

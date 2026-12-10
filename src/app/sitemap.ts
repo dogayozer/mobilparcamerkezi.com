@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { CAMPAIGN } from '@/lib/campaignConfig'
+import { getAllFaqs } from '@/lib/markdown'
 
 // Revalidate olmadan bu route build/deploy anında donuyor: admin panelinden yapılan
 // toplu ürün importları (kod deploy'u tetiklemiyor) sitemap'e hiç yansımıyordu. Saatte
@@ -79,5 +80,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1.0 : 0.5,
   }))
 
-  return [...staticUrls, ...categoryUrls, ...productUrls]
+  const faqs = await getAllFaqs()
+  const articleUrls = [
+    { url: `${baseUrl}/bilgi-bankasi`, changeFrequency: 'weekly' as const, priority: 0.6 },
+    ...faqs.map((f) => ({
+      url: `${baseUrl}/bilgi-bankasi/${f.slug}`,
+      lastModified: new Date(f.updated || f.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ]
+
+  return [...staticUrls, ...articleUrls, ...categoryUrls, ...productUrls]
 }

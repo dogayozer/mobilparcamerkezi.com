@@ -24,7 +24,7 @@ export function CheckoutClient() {
     name: '',
     email: '',
     phone: '',
-    city: 'İstanbul',
+    city: '',
     district: '',
     address: '',
     notes: '',
@@ -226,6 +226,7 @@ export function CheckoutClient() {
                   <input
                     type="text"
                     name="name"
+                    autoComplete="name"
                     required
                     value={formData.name}
                     onChange={handleChange}
@@ -241,6 +242,7 @@ export function CheckoutClient() {
                   <input
                     type="tel"
                     name="phone"
+                    autoComplete="tel"
                     required
                     value={formData.phone}
                     onChange={handleChange}
@@ -256,6 +258,7 @@ export function CheckoutClient() {
                   <input
                     type="email"
                     name="email"
+                    autoComplete="email"
                     required
                     value={formData.email}
                     onChange={handleChange}
@@ -291,6 +294,7 @@ export function CheckoutClient() {
                   </label>
                   <textarea
                     name="address"
+                    autoComplete="street-address"
                     required
                     rows={3}
                     value={formData.address}

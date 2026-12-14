@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import GoogleButton from '@/components/GoogleButton'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Lock, Mail, ArrowRight, User } from 'lucide-react'
@@ -54,6 +55,8 @@ export default function LoginPage() {
             {error}
           </div>
         )}
+
+        <GoogleButton />
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

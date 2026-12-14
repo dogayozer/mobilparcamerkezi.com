@@ -22,7 +22,8 @@ export async function POST(req: Request) {
       where: { email: email.toLowerCase().trim() },
     })
 
-    if (existing && existing.password) {
+    // Şifresiz üye hesabı (Google ile açılan) kayıtla ele geçirilemez
+    if (existing && (existing.password || !existing.isGuest)) {
       return NextResponse.json({ error: 'Bu e-posta adresiyle zaten bir hesap mevcut' }, { status: 400 })
     }
 
